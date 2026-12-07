@@ -7,6 +7,16 @@
 - コード修正1件ごとの実施記録: [docs/records/managed/EXECUTE.md](docs/records/managed/EXECUTE.md)
 - 本ファイル: 上記以外（運用ルール、ドキュメント構成、ガードレールの変更）
 
+## 2026-12-08（機種表記を動作確認の状況へ寄せる）
+
+「Sesame 5専用」と読める機種表記を、機種別の対応状況の正本である `docs/USER_GUIDE.md`「動作確認の状況」へ
+寄せた（BL-315）。「対応」とは断言せず、開発者が実機で確認したのはSesame 5 + Hub 3のみである事実は維持した。
+
+- `README.md` / `docs/CLOSED_TEST.md` / `docs/store/STORE_LISTING.md` / `docs/records/managed/DESIGN.md`: 冒頭の機種表記を
+  Sesameシリーズ＋利用ガイド参照へ変更した。`STORE_LISTING.md` の「詳細な説明」はPlay Console上の掲載文へ転記が必要
+- `site/`: 紹介ページは既に機種を限定していないため変更なし
+- `docs/records/managed/BACKLOG.md`: BL-106へ製品版アクセスの申請（承認待ち）を追記した
+
 ## 2026-11-21（0.17.0のリリース準備）
 
 0.17.0のリリース準備を行った（BL-314）。

@@ -5,22 +5,6 @@
 
 <!-- COPILOT_RECORDS:BEGIN -->
 ```yaml
-- id: BL-315
-  区分: 品質ゲート
-  タスク内容: >-
-    「Sesame 5専用」と読める機種表記を、機種別の対応状況の正本である docs/USER_GUIDE.md「動作確認の状況」へ寄せる。
-    対象は README.md 冒頭、docs/CLOSED_TEST.md 冒頭、docs/store/STORE_LISTING.md の説明文、site/ の紹介ページ、
-    docs/records/managed/DESIGN.md 冒頭の概要1文。「CANDY HOUSEのSesameシリーズ（機種別の動作確認状況は利用ガイド参照）」
-    の書き方にし、「対応」と断言しない。USER_GUIDE.md の表・BLE関連や実機検証履歴など技術的にSesame 5固有の記述は変えない。
-    STORE_LISTING.md を直した場合はPlay Console上の掲載文への転記が必要（ユーザー作業）。
-  優先度: P2
-  状態: 進行中
-  担当: AIエージェント
-  完了条件: 対象の文書がUSER_GUIDE.md「動作確認の状況」と矛盾せず、Sesame 5専用と読める表記が無い。markdownlintと記録ファイル検証が成功
-  依存: []
-  根拠: >-
-    BL-106（製品版アクセス申請中）の公開準備として、広く書きたいというユーザー方針（2026-12-08）に基づく。
-    「クローズドテスト中」の記述は製品版承認待ちのため本項目では触らない。
 - id: BL-314
   区分: 人手検証
   タスク内容: >-

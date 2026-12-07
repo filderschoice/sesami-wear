@@ -8,7 +8,7 @@
 
 ## 目的
 
-- 本文書は、Sesami Wear（Pixel WatchからSesame 5スマートロックを操作するAndroid/Wear OSアプリ）を
+- 本文書は、Sesami Wear（Pixel WatchからCANDY HOUSE Sesameシリーズのスマートロックを操作するAndroid/Wear OSアプリ。機種別の動作確認状況は`docs/USER_GUIDE.md`「動作確認の状況」が正本）を
   同一要件で再実装させるための最新版プロンプトである。実装済み機能・設計意図・制約・品質観点を
   現在の実装状態に統合して記載する（`docs/records/spec/FORMAT.md`の規定により、個々のイテレーションの
   試行錯誤・やり取りの経過は積み上げず、最終形のみを保持する。経過の詳細は`EXECUTE.md`を参照）。

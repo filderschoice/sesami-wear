@@ -3,6 +3,7 @@
 Google Play Console提出用のストア掲載情報の原本です。Play Consoleの入力項目との対応と更新手順は
 [README.md](README.md) を参照してください。Play Consoleへの登録と限定公開は実施済みで、以降は
 本ファイルを更新したうえでPlay Consoleへ転記します。
+2026-12-08に「詳細な説明」の機種表記を直したため、Play Console上の掲載文への転記が必要です（ユーザー作業）。
 `mobile`と`wear`は同一の`applicationId`を共有するため、Google Playには**1つのアプリ**として
 登録します（掲載ページは1つで、mobile用・wear用を別アプリとして登録する必要はありません）。
 ただし成果物は2つに分かれており、スマホ用AABは電話・タブレット系トラックへ、ウォッチ用AABは
@@ -19,8 +20,9 @@ Pixel Watchとホーム画面ウィジェットから、CANDY HOUSE Sesameスマ
 
 ## 詳細な説明（4000文字以内）
 
-Sesami Wearは、Pixel Watchやスマートフォンのホーム画面ウィジェットからCANDY HOUSE Sesame
-（Sesame 5 / Sesame 6 Pro mini + Hub 3、Sesame 3 + Wi-Fiモジュール2で動作を確認）スマートロックを操作するためのアプリです。スマートフォンのホーム画面ウィジェットはウォッチが無くても
+Sesami Wearは、Pixel Watchやスマートフォンのホーム画面ウィジェットからCANDY HOUSE Sesameシリーズの
+スマートロックを操作するためのアプリです。機種別の動作確認状況は利用ガイドの「動作確認の状況」を参照してください
+（開発者が実機で確認したのはSesame 5 + Hub 3です）。スマートフォンのホーム画面ウィジェットはウォッチが無くても
 使えます。
 
 **スマートウォッチで使う場合は、スマートフォンとは別に、ウォッチにも「Sesami Wear」をインストールしてください。**
