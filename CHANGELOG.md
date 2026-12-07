@@ -14,6 +14,10 @@
 
 - `README.md` / `docs/CLOSED_TEST.md` / `docs/store/STORE_LISTING.md` / `docs/records/managed/DESIGN.md`: 冒頭の機種表記を
   Sesameシリーズ＋利用ガイド参照へ変更した。`STORE_LISTING.md` の「詳細な説明」はPlay Console上の掲載文へ転記が必要
+- `docs/store/STORE_LISTING.md`（続き）: 機種名を前面に出さず、利用者が得る価値（手首からワンタップ・ウィジェット・
+  Bluetoothとインターネットの自動切り替え・複数台・誤操作防止）から読み始める構成へ見直し、機能一覧を用途別にグループ化した。
+  文字数の実測値も更新した。Bluetooth直接操作は機能として書き、全機種で使えるとは書いていない
+- `docs/records/managed/BACKLOG.md`: BL-317（BLEのモデルコード判定の照合調査）を起票した
 - `site/`: 紹介ページは既に機種を限定していないため変更なし
 - `docs/records/managed/BACKLOG.md`: BL-106へ製品版アクセスの申請（承認待ち）を追記した
 
