@@ -7,6 +7,24 @@
 - コード修正1件ごとの実施記録: [docs/records/managed/EXECUTE.md](docs/records/managed/EXECUTE.md)
 - 本ファイル: 上記以外（運用ルール、ドキュメント構成、ガードレールの変更）
 
+## 2026-12-12（ストア掲載アセットの総点検と機能グラフィックの作り直し）
+
+ストア掲載文の見直し（機種名を前面に出さない、「対応」と断言しない）に合わせて、掲載アセットを点検しました。
+コード修正は伴いません。
+
+- `docs/store/images/play_feature_graphic_1024x500.png`: 旧画像は「Pixel Watch とホーム画面ウィジェットから施錠・解錠」
+  「タイル・コンプリケーション・ウィジェットに対応」で、掲載文と文言が合わなかったため作り直した（見出し「Sesami Wear」、
+  サブ「手首のウォッチやホーム画面から、アプリを開かずにSesameを施錠・解錠」、「Bluetoothとインターネットを自動で切り替え」）。
+  1024x500・24bit PNG・アルファなし。生成スクリプト `scripts/make-feature-graphic.py` を追加した
+- `scripts/caption-screenshots.py` / `docs/store/images/screenshots_captioned/phone_4_device_list.png` / `docs/store/README.md`:
+  説明文の「セサミ」を「Sesame」へ統一し、画像を作り直した（ほかの7枚は出力が変わらない）
+- `docs/store/README.md` / `docs/store/STORE_LISTING.md`: 機能グラフィックの作り方と更新手順を追記し、Play Consoleへの
+  画像の差し替えが必要な旨を記した
+- `docs/records/managed/BACKLOG.md`: BL-318へ、機能グラフィックと `phone_4` の説明文入り画像の差し替えを追記した
+  （スクリーンショット自体の差し替え不要の判断は据え置き）
+- 点検で食い違いなし: `site/` の画像・文言（機種名は仕様・検証状況の表にだけあり、事実どおり）。
+  据え置き（実機撮影が必要）: `phone_5_menu` ほかの0.16.0以前の表示の画像、`wear_1_complication`（2026-09-06撮影）
+
 ## 2026-12-12（1.0.0のリリース準備）
 
 Google Playの製品版へのアクセスが承認された（2026-12-12）ため、次の版を1.0.0（製品版として初の版）とするリリース準備を行った

@@ -10,7 +10,7 @@ Google Play Console へ提出する掲載情報を、このディレクトリで
 | [STORE_LISTING.md](STORE_LISTING.md) | アプリ名・短い説明・詳細な説明・カテゴリ・対象デバイス | ストアの掲載情報 |
 | [PRIVACY_POLICY.md](PRIVACY_POLICY.md) | 収集する情報・保存方法・送信先・削除方法 | プライバシーポリシーURL、データ安全性の申告根拠 |
 | [images/play_store_icon_512.png](images/play_store_icon_512.png) | 512x512 PNG（アルファチャンネルなし） | アプリアイコン |
-| [images/play_feature_graphic_1024x500.png](images/play_feature_graphic_1024x500.png) | 1024x500 24bit PNG（アルファなし） | 機能グラフィック |
+| [images/play_feature_graphic_1024x500.png](images/play_feature_graphic_1024x500.png) | 1024x500 24bit PNG（アルファなし）。`scripts/make-feature-graphic.py` で作る（下記「機能グラフィック」） | 機能グラフィック |
 | [images/screenshots_captioned/](images/screenshots_captioned/) | スマートフォン用8枚（説明文入り） | スクリーンショット（スマートフォン） |
 | [images/screenshots/](images/screenshots/) | スマートフォン用8枚（元画像）・Wear OS用9枚（投入は8枚） | Wear OS用の投入元。スマートフォン用は説明文入り画像の元画像として残す |
 
@@ -92,6 +92,19 @@ Google Play Console へ提出する掲載情報を、このディレクトリで
 - Wear OSエミュレータ（AVD `wearos`）はスマートフォンのエミュレータとペア設定できず、タイルが常に
   「スマホ未接続」表示になるため撮影には使えません（`docs/INSTALL.md`「1.8」）。
 
+### 機能グラフィック
+
+`images/play_feature_graphic_1024x500.png` は、掲載文（STORE_LISTING.md）と文言を揃えるため、2026-12-12に
+`scripts/make-feature-graphic.py` で作り直しました（それまでは「既存アイコンと図形・テキストの座標指定合成」の手作業の画像）。
+見出し「Sesami Wear」、サブ「手首のウォッチやホーム画面から、アプリを開かずにSesameを施錠・解錠」、
+「Bluetoothとインターネットを自動で切り替え」の3つで、機種名や「対応」の断言は入れていません。鍵の図柄は
+`images/play_store_icon_512.png` から切り出して使います。文言は同スクリプトの定数（`TITLE` / `SUB_LINES` / `NOTE`）で持ち、
+直したら次を実行します（Pillowが必要。フォントは同梱せず、既定でWindows標準のNoto Sans JPを参照します）。
+
+```bash
+python scripts/make-feature-graphic.py
+```
+
 ### 説明文入りの画像
 
 `images/screenshots_captioned/` は、`phone_1`〜`phone_8` の元画像へ機能の短い説明文を入れた版です
@@ -105,7 +118,7 @@ Wear OS用はアプリの画面そのものを求められる可能性が高く�
 | `phone_1_widget_locked.png` | ホーム画面から 施錠・解錠 |
 | `phone_2_widget_unlock_confirm.png` | 施錠か解錠かを 選んでから実行 |
 | `phone_3_widget_unlocked.png` | 1台ずつ・全台まとめて 状態がひと目で分かる |
-| `phone_4_device_list.png` | セサミごとの状態を確認して アプリから施錠・解錠 |
+| `phone_4_device_list.png` | Sesameごとの状態を確認して アプリから施錠・解錠 |
 | `phone_5_menu.png` | 操作の経路や通知を設定 |
 | `phone_6_radar.png` | Bluetoothの届き具合を レーダーで確認 |
 | `phone_7_radar_all.png` | 全台の接続をまとめて確認 |
@@ -184,7 +197,8 @@ https://github.com/filderschoice/sesami-wear/blob/main/docs/store/PRIVACY_POLICY
 3. `npx markdownlint-cli2 "**/*.md"` を実行します。
 4. Play Consoleへ転記し、反映日を各ファイルの「最終更新日」へ記録します。
 5. プライバシーポリシーを変更した場合は、データ安全性の申告内容に影響がないかもあわせて確認します。
-6. スクリーンショットを撮り直す場合は、Androidエミュレータで撮影します（手順はスキル
+6. 機能グラフィックの文言を直した場合は、`python scripts/make-feature-graphic.py` で作り直します（上記「機能グラフィック」）。
+7. スクリーンショットを撮り直す場合は、Androidエミュレータで撮影します（手順はスキル
    `store-screenshot-capture`）。0.14.3では、ウィジェットと見本のデバイス名を揃えるため、デバッグ版の
    撮影モードで実機を使いました（アプリ内の画面は「目印を10分隠す」を押してから撮り、加工はスキル
    `store-screenshot-masking`）。実機のPlayストア版では実資格情報と実デバイス名が写り、
