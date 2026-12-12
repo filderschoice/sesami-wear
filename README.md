@@ -1,7 +1,7 @@
 # Sesami Wear
 
-Pixel WatchなどのWear OSスマートウォッチから、CANDY HOUSE Sesame 5（+ Hub 3）を操作するAndroid /
-Wear OSアプリです（そのほかの対応機種は[USER_GUIDE.md](docs/USER_GUIDE.md)「動作確認の状況」参照）。タイルから施錠・解錠でき、ウォッチフェイスのコンプリケーションに
+Pixel WatchなどのWear OSスマートウォッチから、CANDY HOUSEのSesameシリーズのスマートロックを操作するAndroid /
+Wear OSアプリです（機種別の動作確認状況は[USER_GUIDE.md](docs/USER_GUIDE.md)「動作確認の状況」参照）。タイルから施錠・解錠でき、ウォッチフェイスのコンプリケーションに
 施錠状態を表示できます。0.11.0以降は、スマートフォンのホーム画面ウィジェットからも施錠・解錠できます。
 
 > **本アプリは個人による非公式プロジェクトです。** CANDY HOUSE株式会社とは提携・協力関係にありません。
