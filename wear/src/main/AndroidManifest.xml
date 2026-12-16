@@ -39,7 +39,7 @@
             android:exported="true"
             android:noHistory="true"
             android:excludeFromRecents="true"
-            android:theme="@android:style/Theme.DeviceDefault">
+            android:theme="@style/Theme.SesamiWear.Starting">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -51,27 +51,27 @@
             android:exported="true"
             android:noHistory="true"
             android:excludeFromRecents="true"
-            android:theme="@android:style/Theme.DeviceDefault" />
+            android:theme="@style/Theme.SesamiWear.Starting" />
 
         <activity
             android:name=".action.SesameStatusRefreshActivity"
             android:exported="true"
             android:noHistory="true"
             android:excludeFromRecents="true"
-            android:theme="@android:style/Theme.DeviceDefault" />
+            android:theme="@style/Theme.SesamiWear.Starting" />
 
         <!-- 「Bluetooth接続を確認」画面（BL-273）。アプリ本体の一覧から開く。ウォッチはBLEを使わずスマホへ依頼する。 -->
         <activity
             android:name=".radar.BleRadarActivity"
             android:exported="false"
-            android:theme="@android:style/Theme.DeviceDefault" />
+            android:theme="@style/Theme.SesamiWear" />
 
         <activity
             android:name=".tile.TileConfigurationActivity"
             android:exported="true"
             android:noHistory="true"
             android:excludeFromRecents="true"
-            android:theme="@android:style/Theme.DeviceDefault" />
+            android:theme="@style/Theme.SesamiWear.Starting" />
 
         <!--
             Complicationのデバイス割り当て画面。tapActionからの起動に加えて、文字盤のComplication
@@ -88,7 +88,7 @@
             android:exported="true"
             android:noHistory="true"
             android:excludeFromRecents="true"
-            android:theme="@android:style/Theme.DeviceDefault">
+            android:theme="@style/Theme.SesamiWear.Starting">
             <intent-filter>
                 <action android:name="com.sesamiwear.wear.complication.CONFIG_COMPLICATION" />
                 <category android:name="android.support.wearable.complications.category.PROVIDER_CONFIG" />

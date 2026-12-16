@@ -28,6 +28,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.wear.compose.material.MaterialTheme
 import androidx.wear.compose.material.Text
 import com.sesamiwear.core.SesameDemoMode
@@ -67,6 +68,7 @@ class SesameActionActivity : ComponentActivity() {
     private var returnToList = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        installSplashScreen()
         super.onCreate(savedInstanceState)
         returnToList = intent.getBooleanExtra(SesameActionCommandParser.EXTRA_RETURN_TO_LIST, false)
         val plan =

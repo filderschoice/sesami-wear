@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- スプラッシュ画面のアイコンの大きさ。Wear OSアプリの品質ガイドライン（WO-V15）は、
+         黒背景の中央に直径48dpの円形アイコンを表示することを求めている。 -->
+    <dimen name="splash_screen_icon_size">48dp</dimen>
+</resources>

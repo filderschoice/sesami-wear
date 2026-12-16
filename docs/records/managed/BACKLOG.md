@@ -5,6 +5,29 @@
 
 <!-- COPILOT_RECORDS:BEGIN -->
 ```yaml
+- id: BL-320
+  区分: 人手検証
+  タスク内容: >-
+    Wearアプリのスプラッシュ画面（1.0.001）をPixel Watch 2の実機で確認し、Google Playへ1.0.001を提出する。
+    Google Playの審査で「スプラッシュ画面にアプリアイコンが表示されない」（Wearアプリの品質ガイドライン WO-V15）として
+    1.0.0が差し戻されたため、wearモジュールへ androidx.core:core-splashscreen のスプラッシュを実装した
+    （黒背景の中央に直径48dpの円形アイコン。背景色 #1E3A5F の円へランチャーアイコンの錠前を収めた
+    wear/src/main/res/drawable/ic_splash_wear.xml）。versionは審査が通るまでパッチを上げる方針（ユーザー指示）で、
+    1.0.001（mobile versionCode 18 / wear versionCode 1016）とした。円形アイコンの見え方（大きさ・余白・切れ）は
+    実機・エミュレータで未確認。確認の手順: デバッグ版を入れてウォッチのアプリ一覧から起動し、起動直後に黒背景の
+    中央へ円形のアイコンが出ること、タイルのタップ・コンプリケーションの設定画面の起動でも同様であること、
+    表示後に通常の画面へ切り替わることを見る。問題なければ署名付きAAB（scripts/release-build.ps1 で作成済み）の
+    wear-release.aab を Wear OS 専用トラックへ、mobile-release.aab を電話・タブレット系トラックへ提出し、
+    「このリリースの新機能」欄へ docs/RELEASE_NOTES.md の1.0.001「ストア掲載用の要約」を転記する。
+    これで置き換わるため、BL-318の提出物は1.0.0ではなく1.0.001とする。再度NGなら 1.0.002 と上げる。
+  優先度: P1
+  状態: 未着手
+  担当: ユーザー
+  完了条件: >-
+    ウォッチの実機でスプラッシュ画面（円形のアプリアイコン）の表示を確認し、1.0.001がGoogle Playの審査に通ること
+  根拠: >-
+    審査で差し戻されたため。審査の再提出に先立って、アイコンの見え方だけは実機でしか確かめられない。
+  依存: []
 - id: BL-319
   区分: 品質ゲート
   タスク内容: >-
@@ -35,7 +58,7 @@
 - id: BL-318
   区分: 人手検証
   タスク内容: >-
-    1.0.0（製品版として初の版。mobile versionCode 17 / wear versionCode 1015）をGoogle Playの製品版として配信する。
+    1.0.0（製品版として初の版。mobile versionCode 17 / wear versionCode 1015）をGoogle Playの製品版として配信する。2026-12-17: 審査でWearアプリのスプラッシュ画面（WO-V15）が差し戻されたため、提出物は1.0.001（versionCode 18 / 1016。BL-320）へ置き換える。以下の1.0.0のAAB・要約はBL-320の1.0.001のものへ読み替える。
     署名付きAABは作成済み（mobile/build/outputs/bundle/release/mobile-release.aab を電話・タブレット系トラックへ、
     wear/build/outputs/bundle/release/wear-release.aab を Wear OS 専用トラックへ。両AABの署名SHA256は一致確認済み。
     AABはGit管理外）。製品版トラックのリリースを作成し、「このリリースの新機能」欄には docs/RELEASE_NOTES.md の
