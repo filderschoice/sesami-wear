@@ -5,6 +5,45 @@
 
 <!-- COPILOT_RECORDS:BEGIN -->
 ```yaml
+- date: 2026-12-17 12:00
+  summary: Wearアプリへ公式のスプラッシュ画面を追加し、版を1.0.001へ上げた（Google Play審査の差し戻し対応、WO-V15、BL-320）
+  details:
+    変更内容: >-
+      ユーザーの指示（審査NG「スプラッシュ画面にアプリアイコンが表示されない」への対応、版は1.0.001とパッチを上げる、2026-12-17）による。
+      androidx.core:core-splashscreen 1.2.0 を追加し、Theme.SesamiWear（DeviceDefault）と Theme.SesamiWear.Starting
+      （Theme.SplashScreen 親、黒背景、円形アイコン、postSplashScreenTheme）を定義した。アイコンはランチャーアイコンの意匠を
+      背景色 #1E3A5F の円へ収めた専用ベクタ ic_splash_wear（48dp）で、layer-list の splash_screen から参照する。
+      exported の5つの入口 Activity（MainActivity / SesameActionActivity / SesameStatusRefreshActivity / TileConfigurationActivity /
+      ComplicationConfigurationActivity）のテーマを Starting へ変え、super.onCreate の前に installSplashScreen() を呼ぶ。
+      BleRadarActivity は exported=false のため通常テーマのまま。versionは VERSION_CODE=18 / WEAR_VERSION_CODE=1016 / VERSION_NAME=1.0.001。
+      円形アイコンの見え方は実機・エミュレータで未確認（BL-320で人手検証）。
+    変更ファイル:
+      - gradle/libs.versions.toml
+      - wear/build.gradle.kts
+      - wear/src/main/AndroidManifest.xml
+      - wear/src/main/res/values/dimens.xml
+      - wear/src/main/res/values/styles.xml
+      - wear/src/main/res/drawable/splash_screen.xml
+      - wear/src/main/res/drawable/ic_splash_wear.xml
+      - wear/src/main/kotlin/com/sesamiwear/wear/MainActivity.kt
+      - wear/src/main/kotlin/com/sesamiwear/wear/action/SesameActionActivity.kt
+      - wear/src/main/kotlin/com/sesamiwear/wear/action/SesameStatusRefreshActivity.kt
+      - wear/src/main/kotlin/com/sesamiwear/wear/tile/TileConfigurationActivity.kt
+      - wear/src/main/kotlin/com/sesamiwear/wear/complication/ComplicationConfigurationActivity.kt
+      - scripts/version.properties
+      - site/app.json
+      - site/index.html
+      - docs/RELEASE_NOTES.md
+      - docs/store/STORE_LISTING.md
+      - docs/records/managed/BACKLOG.md
+      - docs/records/managed/EXECUTE.md
+      - CHANGELOG.md
+    検証コマンド: >-
+      ./gradlew --rerun-tasks ktlintCheck detekt lintDebug testDebugUnitTest test assembleDebug / npx markdownlint-cli2 "**/*.md" / python scripts/validate-records.py / python scripts/scan-secrets.py
+    検証結果: >-
+      成功 - 全ゲート終了コード0（--rerun-tasks、196タスク実行）。markdownlint は 48 files で 0 issues。円形アイコンの見え方は実機・エミュレータで未確認.
+    関連ID:
+      - BL-320
 - date: 2026-11-22 11:00
   summary: 送信後の状態確認で、Web APIで送る直前の状態も取り、timestamp が進んだかで照合するようにした（Hub 3オフラインの検知、BL-315）
   details:

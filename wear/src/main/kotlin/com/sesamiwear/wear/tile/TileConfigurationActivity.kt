@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.wear.compose.material.MaterialTheme
 import androidx.wear.tiles.TileService
 import com.sesamiwear.wear.messaging.SesameDeviceListReader
@@ -20,6 +21,7 @@ import com.sesamiwear.wear.ui.DeviceSelectionScreen
  */
 class TileConfigurationActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        installSplashScreen()
         super.onCreate(savedInstanceState)
         val tileId = intent.getStringExtra(EXTRA_TILE_ID)?.toIntOrNull()
         if (tileId == null) {
