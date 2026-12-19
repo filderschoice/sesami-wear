@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- アプリ本体のテーマ。従来 AndroidManifest で直接指定していた DeviceDefault と同じ。 -->
+    <style name="Theme.SesamiWear" parent="@android:style/Theme.DeviceDefault" />
+
+    <!-- 起動入口のActivity用のテーマ（WO-V15）。androidx.core:core-splashscreen の
+         Theme.SplashScreen を親にし、黒背景の中央に円形のアプリアイコンを表示する。
+         表示後は postSplashScreenTheme のテーマへ切り替わる。 -->
+    <style name="Theme.SesamiWear.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@android:color/black</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_screen</item>
+        <item name="postSplashScreenTheme">@style/Theme.SesamiWear</item>
+    </style>
+</resources>

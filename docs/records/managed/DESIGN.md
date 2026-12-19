@@ -1959,6 +1959,14 @@ Web APIの2xxはクラウドが受理しただけで実機の動作を保証し�
   `android:noHistory="true"`・`android:excludeFromRecents="true"`を持つ（BL-067。フォアグラウンドを
   外れた時点で即座に破棄しタスクに残留させないことで、`android:taskAffinity`未指定によるタスク
   共有からの意図しない画面露出・古いActivityインスタンス再利用を防ぐ）。
+- **wearの起動スプラッシュ（BL-320。Google Playの審査基準WO-V15への対応）**: 上記5つの入口Activityは
+  manifestのthemeを`Theme.SesamiWear.Starting`（`Theme.SplashScreen`の子。黒背景・
+  `windowSplashScreenAnimatedIcon=@drawable/splash_screen`・`postSplashScreenTheme=Theme.SesamiWear`）にし、
+  `super.onCreate`の前に`installSplashScreen()`（`androidx.core:core-splashscreen:1.2.0`）を呼ぶ。
+  アイコン`ic_splash_wear`は背景`#1E3A5F`の円に錠前とリングを収めた専用ベクタで、`splash_screen`
+  （layer-list）が48dp（`splash_screen_icon_size`）で中央に置く。`Theme.SesamiWear`は従来の
+  `Theme.DeviceDefault`と同一。タイル操作で起動する短命のActivityにも黒背景のスプラッシュが一瞬出る。
+  `BleRadarActivity`（exported=false）は対象外。実機での見え方は人手検証（BL-320）。
 
 ### Androidアイコンリソース
 

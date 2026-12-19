@@ -91,6 +91,8 @@ dependencies {
     implementation(project(":core"))
 
     implementation(libs.androidx.core.ktx)
+    // Wear OS公式のスプラッシュ画面（WO-V15。起動時にアプリアイコンを表示する）。
+    implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.activity.compose)
     // 状態一覧（BL-170）で、画面の再開（ON_RESUME）を契機に表示を読み直すための
     // `LifecycleEventEffect`。mobileが使っているものと同じ版で、compose-uiが推移的に持ち込む
