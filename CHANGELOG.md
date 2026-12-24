@@ -7,6 +7,16 @@
 - コード修正1件ごとの実施記録: [docs/records/managed/EXECUTE.md](docs/records/managed/EXECUTE.md)
 - 本ファイル: 上記以外（運用ルール、ドキュメント構成、ガードレールの変更）
 
+## 2026-12-24（製品版公開中の案内への切り替え）
+
+製品版の公開（1.0.001）を受け、クローズドテスト・未公開を前提にした記述を直した（BL-319）。コード変更はない。
+
+- `README.md` / `docs/SUPPORT.md` / `docs/INSTALL.md`: 配布状況を「Google Playで公開中」にし、掲載ページへのリンクを入れた
+- `docs/CLOSED_TEST.md`: 参加手順を、募集終了と登録解除の案内へ置き換えた
+- `site/index.html` / `site/app.json` / `site/README.md`: ボタンと配信の表記を製品版向けにし、`status` を `released` にした
+- `docs/RELEASE_NOTES.md`: 1.0.001の「未リリース」を公開を確認した日付へ直し、1.0.0は配信していない旨を追記した
+- ストア掲載文に該当する記述は無く、Play Consoleへの転記は不要
+
 ## 2026-12-24（1.0.001の製品版配信の完了とBACKLOGの整理）
 
 1.0.001（mobile versionCode 18 / wear 1016）がGoogle Playの審査を通過した。掲載ページ

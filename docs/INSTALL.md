@@ -14,16 +14,15 @@ Google Play経由で入れる場合、**スマホへのインストールだけ�
 
 ## 現状
 
-このアプリはGoogle Playの限定公開（クローズドテスト）で配信しており、一般公開はまだ行っていません。
+このアプリは[Google Playで公開中](https://play.google.com/store/apps/details?id=com.sesamiwear.mobile)です。
 利用できる経路は次の2つです。
 
 | 立場 | 経路 |
 | --- | --- |
-| テストへ参加したテスター | [2. Google Play経由](#2-テスター向けgoogle-play経由のインストール) |
-| 開発者・検証者、テスターに参加しない方 | [1. ローカルビルド](#1-開発者検証者向けローカルビルドを実機にインストールする) |
+| アプリを使う方 | [2. Google Play経由](#2-利用者向けgoogle-play経由のインストール) |
+| 開発者・検証者 | [1. ローカルビルド](#1-開発者検証者向けローカルビルドを実機にインストールする) |
 
-配布状況の正本は [SUPPORT.md](SUPPORT.md)「現在の配布状況」です。テストへの参加手順は
-[CLOSED_TEST.md](CLOSED_TEST.md) にまとめています。
+配布状況の正本は [SUPPORT.md](SUPPORT.md)「現在の配布状況」です。
 
 インストール後の使い方（資格情報の登録、タイル・コンプリケーションの設定、施錠/解錠の操作）は
 [USER_GUIDE.md](USER_GUIDE.md) を参照してください。
@@ -310,16 +309,12 @@ $W shell am broadcast -a com.sesamiwear.wear.debug.STATE   -n com.sesamiwear.mob
 [DESIGN.md](records/managed/DESIGN.md)「エミュレータ検証（BL-187、2026-09-20、Wear OS 5）」を
 参照してください。
 
-## 2. テスター向け：Google Play経由のインストール
+## 2. 利用者向け：Google Play経由のインストール
 
-限定公開（クローズドテスト）のため、**テストへ参加したGoogleアカウントでのみ**インストール
-できます。Play Consoleが発行するテスト参加用URLを開き、テスト参加に同意してから以下の手順に
-進んでください（参加手順の詳細は [CLOSED_TEST.md](CLOSED_TEST.md)）。一般公開後は、この同意
-なしでインストールできるようになります。
+[Google Play の掲載ページ](https://play.google.com/store/apps/details?id=com.sesamiwear.mobile)からインストールします。
 
-> テスト参加用URLはPlayストアのアカウントと一致している必要があります。端末に複数のGoogle
-> アカウントがある場合、ブラウザでオプトインしたアカウントとPlayストアのアクティブアカウントが
-> 食い違うと、インストール時に「エラーが発生しました」と表示されます。
+> 端末に複数のGoogleアカウントがある場合は、スマホとウォッチの Google Play で同じアカウントを
+> 使ってください。
 
 `mobile`と`wear`は同一の`applicationId`を共有し、1つのストア掲載ページの中で、電話・タブレット系
 トラックとWear OS専用トラックへ別々に配信されます（BL-090、
@@ -334,11 +329,7 @@ $W shell am broadcast -a com.sesamiwear.wear.debug.STATE   -n com.sesamiwear.mob
 3. インストール後の初期設定は [1.6](#16-インストール後の初期設定) と同様
 
 Wear OS向けの成果物はWear OS専用トラックで公開するため、ウォッチ側のPlay Storeからは
-ウォッチ用アプリが配信されます。クローズドテスト中は、先にテストへオプトインしている必要があります
-（[CLOSED_TEST.md](CLOSED_TEST.md)）。
-
-限定公開（内部テスト・クローズドテスト）中は、Google Play Consoleが発行するテスターリンクを開き、
-テスト参加への同意を行った上で、上記と同じ手順でインストールします。
+ウォッチ用アプリが配信されます。
 
 ## 関連ドキュメント
 

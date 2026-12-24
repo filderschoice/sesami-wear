@@ -47,15 +47,13 @@ secretKeyは機密性が高いためウォッチ単体には保持させず、�
 
 ## アプリを使う方へ
 
-**Google Playのクローズドテスト（限定公開）で配信しています。一般公開はまだ行っていません。**
-テストへ参加したGoogleアカウントであれば、Google Play経由でインストールできます（参加手順は
-[docs/CLOSED_TEST.md](docs/CLOSED_TEST.md)）。参加しない場合は、リポジトリからのローカルビルドが
-必要です。最新の配布状況は [docs/SUPPORT.md](docs/SUPPORT.md)「現在の配布状況」が正本です。
+**Google Play で公開中です。** [Google Play の掲載ページ](https://play.google.com/store/apps/details?id=com.sesamiwear.mobile)
+からインストールできます（ウォッチ側にも別途インストールが必要です）。最新の配布状況は
+[docs/SUPPORT.md](docs/SUPPORT.md)「現在の配布状況」が正本です。
 
 | 目的 | 参照先 |
 | --- | --- |
 | 使い方を知りたい（初期設定・タイル・操作） | [docs/USER_GUIDE.md](docs/USER_GUIDE.md) |
-| クローズドテストに参加したい | [docs/CLOSED_TEST.md](docs/CLOSED_TEST.md) |
 | インストールしたい | [docs/INSTALL.md](docs/INSTALL.md) |
 | 更新内容を確認したい | [docs/RELEASE_NOTES.md](docs/RELEASE_NOTES.md) |
 | 不具合を報告したい・質問したい | [docs/SUPPORT.md](docs/SUPPORT.md) |
@@ -272,7 +270,7 @@ sesami-wear/
 ├── PLAN.md  # 要件・API仕様メモ・アーキテクチャ方針（初回依頼時点のメモ）
 └── docs/
     ├── USER_GUIDE.md     # 利用ガイド（アプリ利用者向け）
-    ├── CLOSED_TEST.md    # クローズドテストの参加手順（テスター向け）
+    ├── CLOSED_TEST.md    # クローズドテストの募集終了の案内
     ├── SUPPORT.md        # アップデート確認先・問い合わせ窓口
     ├── RELEASE_NOTES.md  # バージョンごとの変更点（アプリ利用者向け）
     ├── INSTALL.md        # 実機へのインストール手順
@@ -338,7 +336,7 @@ sesami-wear/
 ### 利用者向け
 
 - [docs/USER_GUIDE.md](docs/USER_GUIDE.md): 初期設定・タイル・コンプリケーション・操作方法
-- [docs/CLOSED_TEST.md](docs/CLOSED_TEST.md): クローズドテストの参加手順（テスター向け）
+- [docs/CLOSED_TEST.md](docs/CLOSED_TEST.md): クローズドテストの募集終了と登録解除の案内
 - [docs/INSTALL.md](docs/INSTALL.md): スマホ・スマートウォッチへのアプリインストール方法
 - [docs/SUPPORT.md](docs/SUPPORT.md): アップデート内容の確認先・問い合わせ窓口
 - [docs/RELEASE_NOTES.md](docs/RELEASE_NOTES.md): バージョンごとの変更点

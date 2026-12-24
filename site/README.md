@@ -82,8 +82,8 @@ Sesami Wear を紹介する静的な 1 ページです。Romcha（`C:\Dev\repo\p
 
 - GitHub Pages で公開します（2026-09-29 ユーザー判断）。公開URLは <https://filderschoice.github.io/sesami-wear/> です。
   公開の手順は下記「GitHub Pages での公開」を参照してください。
-- Google Play では一般公開前のクローズドテスト中のため、`app.json` の `status` は `beta`、`links.download` は
-  クローズドテストの案内（`docs/CLOSED_TEST.md`）にしています。製品版を公開したら Google Play の掲載ページへ変えます。
+- Google Play で製品版を公開中のため、`app.json` の `status` は `released`、`links.download` と
+  ページの「Google Playで入手」ボタンは Google Play の掲載ページにしています。
 - 機能・版・動作環境・配信状況を変えたときは、`index.html` と `app.json` も `docs/store/STORE_LISTING.md` と合わせて更新します。
 
 ## GitHub Pages での公開
