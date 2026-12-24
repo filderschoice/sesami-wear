@@ -7,6 +7,17 @@
 - コード修正1件ごとの実施記録: [docs/records/managed/EXECUTE.md](docs/records/managed/EXECUTE.md)
 - 本ファイル: 上記以外（運用ルール、ドキュメント構成、ガードレールの変更）
 
+## 2026-12-24（1.0.001の製品版配信の完了とBACKLOGの整理）
+
+1.0.001（mobile versionCode 18 / wear 1016）がGoogle Playの審査を通過した。掲載ページ
+<https://play.google.com/store/apps/details?id=com.sesamiwear.mobile> の公開と、タグ v1.0.001・GitHub Releaseの
+公開を確認した。1.0.0は差し戻されて配信していないため、タグ v1.0.0 は作らない。
+
+- `docs/records/managed/BACKLOG.md`: BL-318（製品版の配信）とBL-320（スプラッシュ画面の確認と1.0.001の提出）を
+  完了として削除した。BL-318のうち紹介ページの gh-pages 反映はBL-321として起票した
+- BL-320のスプラッシュ画面は、実機（Pixel Watch 2）ではアプリ一覧からの起動だけを確認した。タイルと
+  コンプリケーションの設定画面を開く経路は、実機未確認のまま審査を通過した
+
 ## 2026-12-17（1.0.001: Wearアプリのスプラッシュ画面）
 
 Google Playの審査で、Wearアプリの品質ガイドライン WO-V15（スプラッシュ画面にアプリアイコンが表示されない）として1.0.0が差し戻された。

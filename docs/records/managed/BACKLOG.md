@@ -5,30 +5,19 @@
 
 <!-- COPILOT_RECORDS:BEGIN -->
 ```yaml
-- id: BL-320
+- id: BL-321
   区分: 人手検証
   タスク内容: >-
-    Wearアプリのスプラッシュ画面（1.0.001）をPixel Watch 2の実機で確認し、Google Playへ1.0.001を提出する。
-    Google Playの審査で「スプラッシュ画面にアプリアイコンが表示されない」（Wearアプリの品質ガイドライン WO-V15）として
-    1.0.0が差し戻されたため、wearモジュールへ androidx.core:core-splashscreen のスプラッシュを実装した
-    （黒背景の中央に直径48dpの円形アイコン。背景色 #1E3A5F の円へランチャーアイコンの錠前を収めた
-    wear/src/main/res/drawable/ic_splash_wear.xml）。versionは審査が通るまでパッチを上げる方針（ユーザー指示）で、
-    1.0.001（mobile versionCode 18 / wear versionCode 1016）とした。円形アイコンの見え方（大きさ・余白・切れ）は
-    実機・エミュレータで未確認だったが、2026-12-17にPixel Watch 2へデバッグ版を入れてadbで起動直後を撮り、
-    黒背景の中央に円形の紺色アイコン（錠前とリング）が出て、その後に通常の一覧画面へ切り替わることを確認した
-    （起動入口のMainActivityのみ。タイル・コンプリケーション設定の経路は未確認）。確認の手順: デバッグ版を入れてウォッチのアプリ一覧から起動し、起動直後に黒背景の
-    中央へ円形のアイコンが出ること、タイルのタップ・コンプリケーションの設定画面の起動でも同様であること、
-    表示後に通常の画面へ切り替わることを見る。問題なければ署名付きAAB（scripts/release-build.ps1 で作成済み）の
-    wear-release.aab を Wear OS 専用トラックへ、mobile-release.aab を電話・タブレット系トラックへ提出し、
-    「このリリースの新機能」欄へ docs/RELEASE_NOTES.md の1.0.001「ストア掲載用の要約」を転記する。
-    これで置き換わるため、BL-318の提出物は1.0.0ではなく1.0.001とする。再度NGなら 1.0.002 と上げる。
-  優先度: P1
+    紹介ページ（site/）の更新を gh-pages へ反映する。製品版公開中の表記への変更（BL-319）を含む。
+    作業ブランチを main へマージしたあと、main を最新にして `git subtree push --prefix site origin gh-pages` を
+    実行し、https://filderschoice.github.io/sesami-wear/ で「Google Playで入手」のボタンと版表記を確かめる
+    （手順の正本は site/README.md「GitHub Pages での公開」）。
+  優先度: P2
   状態: 未着手
   担当: ユーザー
-  完了条件: >-
-    ウォッチの実機でスプラッシュ画面（円形のアプリアイコン）の表示を確認し、1.0.001がGoogle Playの審査に通ること
+  完了条件: 公開ページが製品版公開中の表記になり、Google Playの掲載ページへのリンクが開くこと
   根拠: >-
-    審査で差し戻されたため。審査の再提出に先立って、アイコンの見え方だけは実機でしか確かめられない。
+    BL-318の完了条件のうち紹介ページの反映が未了のため切り出した。git push はユーザー作業（guardrails 12.2）。
   依存: []
 - id: BL-319
   区分: 品質ゲート
@@ -56,28 +45,6 @@
   根拠: >-
     製品版へのアクセス承認（2026-12-12）を受けた公開後の作業。公開前に直すと事実と食い違うため、
     BL-318の完了（1.0.0が製品版として公開中）を依存にして着手を止める。
-  依存: [BL-318]
-- id: BL-318
-  区分: 人手検証
-  タスク内容: >-
-    1.0.0（製品版として初の版。mobile versionCode 17 / wear versionCode 1015）をGoogle Playの製品版として配信する。2026-12-17: 審査でWearアプリのスプラッシュ画面（WO-V15）が差し戻されたため、提出物は1.0.001（versionCode 18 / 1016。BL-320）へ置き換える。以下の1.0.0のAAB・要約はBL-320の1.0.001のものへ読み替える。
-    署名付きAABは作成済み（mobile/build/outputs/bundle/release/mobile-release.aab を電話・タブレット系トラックへ、
-    wear/build/outputs/bundle/release/wear-release.aab を Wear OS 専用トラックへ。両AABの署名SHA256は一致確認済み。
-    AABはGit管理外）。製品版トラックのリリースを作成し、「このリリースの新機能」欄には docs/RELEASE_NOTES.md の
-    1.0.0「ストア掲載用の要約」を転記する。国と地域は製品版トラックで選択する。Play Console の掲載文は
-    docs/store/STORE_LISTING.md を転記する（見出し・太字の記法は除く。機種表記の見直し（BL-316）と
-    ストア掲載文の構成の見直し、詳細な説明の短縮、権限の節の文言の変更が未転記。転記対象は短い説明（60字）・詳細な説明（3038字）・新機能（157字））。スクリーンショット（docs/store/images/screenshots*）は差し替え不要（2026-12-12、ユーザー判断。1.0.0の画面は0.17.0から変わっていないため）。ただし掲載文の見直しに合わせて作り直した2点は差し替える: 機能グラフィック（docs/store/images/play_feature_graphic_1024x500.png。文言を新しい掲載文へ揃えた）と、スマートフォン用の説明文入り画像 screenshots_captioned/phone_4_device_list.png（説明文の「セサミ」を「Sesame」へ統一）。
-    両トラックで公開中になったら、リリース準備のマージコミットへ注釈付きタグ v1.0.0 を作成し GitHub Release を
-    公開する（Skill github-release-publish）。紹介ページ（site/）の gh-pages 反映もこのとき行う。
-    公開確認後の文書の整理はBL-319で行う。docs/store/PLAY_CONSOLE_STEPS.local.md のフェーズ9も参照する。
-  優先度: P2
-  状態: 未着手
-  担当: ユーザー
-  完了条件: >-
-    1.0.0 が製品版として公開され、タグ v1.0.0 と GitHub Release が作成され、紹介ページが反映されていること
-  根拠: >-
-    Play Console の操作・審査送信・git push・タグ公開はユーザー作業（rules/guardrails-unified.v1.md セクション12.2）。
-    製品版へのアクセス承認（2026-12-12）が前提。0.17.0は公開済み（クローズドテスト）で、製品版は1.0.0から。
   依存: []
 - id: BL-317
   区分: 品質ゲート
