@@ -1,7 +1,7 @@
 # Google Play ストア掲載情報
 
 Google Play Console提出用のストア掲載情報の原本です。Play Consoleの入力項目との対応と更新手順は
-[README.md](README.md) を参照してください。Play Consoleへの登録と限定公開は実施済みで、以降は
+[README.md](README.md) を参照してください。アプリはGoogle Playの製品版として公開中で（2026-12-24確認）、以降は
 本ファイルを更新したうえでPlay Consoleへ転記します。
 2026-12-08に「短い説明」と「詳細な説明」を見直したため、Play Console上の掲載文への転記が必要です（ユーザー作業。
 転記が済んだら、この記述を削除します）。

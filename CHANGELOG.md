@@ -15,7 +15,9 @@
 - `docs/CLOSED_TEST.md`: 参加手順を、募集終了と登録解除の案内へ置き換えた
 - `site/index.html` / `site/app.json` / `site/README.md`: ボタンと配信の表記を製品版向けにし、`status` を `released` にした
 - `docs/RELEASE_NOTES.md`: 1.0.001の「未リリース」を公開を確認した日付へ直し、1.0.0は配信していない旨を追記した
-- ストア掲載文に該当する記述は無く、Play Consoleへの転記は不要
+- ストア掲載文に該当する記述は無く、この変更に伴うPlay Consoleへの転記は不要
+- `docs/store/STORE_LISTING.md` の公開状況と `docs/records/managed/DESIGN.md` の配布の経緯・スプラッシュの確認範囲を直した。
+  以前の掲載文・画像の反映の確認はBL-322として起票した
 
 ## 2026-12-24（1.0.001の製品版配信の完了とBACKLOGの整理）
 

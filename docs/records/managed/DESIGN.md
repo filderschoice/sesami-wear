@@ -1966,7 +1966,8 @@ Web APIの2xxはクラウドが受理しただけで実機の動作を保証し�
   アイコン`ic_splash_wear`は背景`#1E3A5F`の円に錠前とリングを収めた専用ベクタで、`splash_screen`
   （layer-list）が48dp（`splash_screen_icon_size`）で中央に置く。`Theme.SesamiWear`は従来の
   `Theme.DeviceDefault`と同一。タイル操作で起動する短命のActivityにも黒背景のスプラッシュが一瞬出る。
-  `BleRadarActivity`（exported=false）は対象外。実機での見え方は人手検証（BL-320）。
+  `BleRadarActivity`（exported=false）は対象外。実機の確認はPixel Watch 2でアプリ一覧からの起動のみ（BL-320）。
+  タイル・コンプリケーション設定の経路は未確認。
 
 ### Androidアイコンリソース
 
@@ -2124,6 +2125,7 @@ apikeyを「個人情報 > ユーザーID」、Sesameデバイスのuuidを「�
 いずれも収集・共有の両方・目的はアプリの機能のみ。secretKeyは端末内での署名計算にのみ使われ
 端末外へ送信されないため、Googleの「収集」の定義に該当せず申告対象外としている。Play Consoleへの
 アップロードは内部テスト（BL-097）・クローズドテスト（BL-106）の両トラックで実施済み。
+その後、1.0.001でGoogle Playの製品版を公開した（2026-12-24確認。1.0.0は審査で差し戻され未配信）。
 利用者向けの配布状況の正本は`docs/SUPPORT.md`「現在の配布状況」。
 
 ## 設計方針
