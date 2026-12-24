@@ -1,13 +1,8 @@
 # Google Play ストア掲載情報
 
 Google Play Console提出用のストア掲載情報の原本です。Play Consoleの入力項目との対応と更新手順は
-[README.md](README.md) を参照してください。Play Consoleへの登録と限定公開は実施済みで、以降は
+[README.md](README.md) を参照してください。アプリはGoogle Playの製品版として公開中で（2026-12-24確認）、以降は
 本ファイルを更新したうえでPlay Consoleへ転記します。
-2026-12-08に「短い説明」と「詳細な説明」を見直したため、Play Console上の掲載文への転記が必要です（ユーザー作業。
-転記が済んだら、この記述を削除します）。
-2026-12-12に機能グラフィック（`images/play_feature_graphic_1024x500.png`）を掲載文に合わせて作り直し、説明文入りの
-`images/screenshots_captioned/phone_4_device_list.png` の説明文を「Sesame」表記へ直したため、Play Consoleの画像の差し替えが必要です
-（ユーザー作業。差し替えが済んだら、この記述を削除します）。
 `mobile`と`wear`は同一の`applicationId`を共有するため、Google Playには**1つのアプリ**として
 登録します（掲載ページは1つで、mobile用・wear用を別アプリとして登録する必要はありません）。
 ただし成果物は2つに分かれており、スマホ用AABは電話・タブレット系トラックへ、ウォッチ用AABは
