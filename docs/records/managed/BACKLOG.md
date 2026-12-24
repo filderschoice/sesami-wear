@@ -5,20 +5,6 @@
 
 <!-- COPILOT_RECORDS:BEGIN -->
 ```yaml
-- id: BL-321
-  区分: 人手検証
-  タスク内容: >-
-    紹介ページ（site/）の更新を gh-pages へ反映する。製品版公開中の表記への変更（BL-319）を含む。
-    作業ブランチを main へマージしたあと、main を最新にして `git subtree push --prefix site origin gh-pages` を
-    実行し、https://filderschoice.github.io/sesami-wear/ で「Google Playで入手」のボタンと版表記を確かめる
-    （手順の正本は site/README.md「GitHub Pages での公開」）。
-  優先度: P2
-  状態: 未着手
-  担当: ユーザー
-  完了条件: 公開ページが製品版公開中の表記になり、Google Playの掲載ページへのリンクが開くこと
-  根拠: >-
-    BL-318の完了条件のうち紹介ページの反映が未了のため切り出した。git push はユーザー作業（guardrails 12.2）。
-  依存: []
 - id: BL-317
   区分: 品質ゲート
   タスク内容: >-
