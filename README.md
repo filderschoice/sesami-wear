@@ -270,7 +270,7 @@ sesami-wear/
 ├── PLAN.md  # 要件・API仕様メモ・アーキテクチャ方針（初回依頼時点のメモ）
 └── docs/
     ├── USER_GUIDE.md     # 利用ガイド（アプリ利用者向け）
-    ├── CLOSED_TEST.md    # クローズドテストの扱いと登録解除の案内
+    ├── CLOSED_TEST.md    # クローズドテストの募集終了の案内
     ├── SUPPORT.md        # アップデート確認先・問い合わせ窓口
     ├── RELEASE_NOTES.md  # バージョンごとの変更点（アプリ利用者向け）
     ├── INSTALL.md        # 実機へのインストール手順
@@ -336,7 +336,7 @@ sesami-wear/
 ### 利用者向け
 
 - [docs/USER_GUIDE.md](docs/USER_GUIDE.md): 初期設定・タイル・コンプリケーション・操作方法
-- [docs/CLOSED_TEST.md](docs/CLOSED_TEST.md): クローズドテストの扱いと登録解除の案内
+- [docs/CLOSED_TEST.md](docs/CLOSED_TEST.md): クローズドテストの募集終了と登録解除の案内
 - [docs/INSTALL.md](docs/INSTALL.md): スマホ・スマートウォッチへのアプリインストール方法
 - [docs/SUPPORT.md](docs/SUPPORT.md): アップデート内容の確認先・問い合わせ窓口
 - [docs/RELEASE_NOTES.md](docs/RELEASE_NOTES.md): バージョンごとの変更点
