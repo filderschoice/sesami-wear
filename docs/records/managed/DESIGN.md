@@ -1998,10 +1998,15 @@ VectorDrawableベースのAdaptive Icon（BL-027）。背景色`#1E3A5F`（濃�
 
 ### リリースビルド・署名・バージョン管理
 
-- 署名設定（BL-028）: `mobile`/`wear`のbuild.gradle.ktsで`local.properties`（`.gitignore`対象）から
-  `RELEASE_STORE_FILE`/`RELEASE_STORE_PASSWORD`/`RELEASE_KEY_ALIAS`/`RELEASE_KEY_PASSWORD`を読み込み、
-  存在する場合のみ`signingConfigs.release`を構築する。未設定時は`assembleDebug`/`assembleRelease`
-  ともunsignedのまま成功する。Keystoreの実際の生成は完了済み（BL-032、人手検証）。
+- 署名設定（BL-028、BL-322）: `mobile`/`wear`のbuild.gradle.ktsは
+  `RELEASE_STORE_FILE`/`RELEASE_STORE_PASSWORD`/`RELEASE_KEY_ALIAS`/`RELEASE_KEY_PASSWORD`を、
+  Gradleプロパティ、`local.properties`の順に読み、`RELEASE_STORE_FILE`がある場合のみ
+  `signingConfigs.release`を構築する（`local.properties`は移行期間の後方互換）。未設定時は
+  `assembleDebug`/`assembleRelease`ともunsignedのまま成功する。値の原本はリポジトリ内に置かず、
+  `scripts/register-signing-secrets.ps1`が`%USERPROFILE%\.secrets\android\sesami-wear.xml`へ
+  SecureString（DPAPI）で保存し、`release-build.ps1`がGradleの実行中だけ`ORG_GRADLE_PROJECT_*`
+  環境変数で渡す。署名情報がどこにも無ければ`release-build.ps1`は失敗する。同じユーザーで動く
+  プロセスからの復号とビルドコードからの参照は防げない。Keystoreは生成済み（BL-032、人手検証）。
 - ProGuard/R8（BL-029, BL-083, BL-090）: `mobile`と`wear`がそれぞれ`proguard-rules.pro`を持ち、
   kotlinx.serializationの`@Serializable`クラス・`$$serializer`・`serializer()`companionを保護する
   keepルールを置く。リリースビルドは両モジュールとも`isMinifyEnabled=true`。dynamic feature構成では

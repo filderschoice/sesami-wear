@@ -26,6 +26,9 @@
 .PARAMETER VersionName
     固定で使用するversionName（文字列、mobile/wear共通）。省略時は現在値をそのまま維持する。
 
+.PARAMETER SecretsFile
+    scripts/register-signing-secrets.ps1で作成した署名情報ファイル。
+
 .EXAMPLE
     scripts\release-build.bat
     両方のversionCodeを1インクリメントしてビルドする（versionNameは変更しない）。
@@ -37,7 +40,8 @@
 param(
     [int]$VersionCode,
     [int]$WearVersionCode,
-    [string]$VersionName
+    [string]$VersionName,
+    [string]$SecretsFile = (Join-Path $env:USERPROFILE ".secrets\android\sesami-wear.xml")
 )
 
 $ErrorActionPreference = "Stop"
@@ -99,13 +103,38 @@ $gradleArgs = @(
     "--no-daemon"
 )
 
+# 署名情報はリポジトリ外の暗号化ファイル（DPAPI）から読み、Gradleの実行中だけ環境変数で渡す。
+$signingNames = "RELEASE_STORE_FILE", "RELEASE_STORE_PASSWORD", "RELEASE_KEY_ALIAS", "RELEASE_KEY_PASSWORD"
+$signingValues = @{}
+if (Test-Path -LiteralPath $SecretsFile) {
+    $stored = Import-Clixml -LiteralPath $SecretsFile
+    foreach ($name in $signingNames) {
+        if (-not $stored[$name]) { throw "署名情報ファイルに${name}がありません: $SecretsFile" }
+        $signingValues[$name] = [System.Net.NetworkCredential]::new("", $stored[$name]).Password
+    }
+} else {
+    $localProperties = Join-Path $repoRoot "local.properties"
+    $hasLocal = (Test-Path $localProperties) -and
+        (Select-String -Path $localProperties -Pattern "^\s*RELEASE_STORE_PASSWORD\s*=" -Quiet)
+    if (-not $hasLocal) {
+        throw "署名情報がありません。scripts/register-signing-secrets.ps1で登録してください: $SecretsFile"
+    }
+    Write-Warning "local.propertiesの署名情報を使います。scripts/register-signing-secrets.ps1で移行してください。"
+}
+
 Push-Location $repoRoot
 try {
+    foreach ($name in $signingValues.Keys) {
+        Set-Item -LiteralPath "Env:ORG_GRADLE_PROJECT_$name" -Value $signingValues[$name]
+    }
     & $gradlewPath @gradleArgs
     if ($LASTEXITCODE -ne 0) {
         throw "Gradleビルドが失敗しました（終了コード: $LASTEXITCODE）。version.propertiesは更新していません。"
     }
 } finally {
+    foreach ($name in $signingValues.Keys) {
+        Remove-Item -LiteralPath "Env:ORG_GRADLE_PROJECT_$name" -ErrorAction SilentlyContinue
+    }
     Pop-Location
 }
 
@@ -121,5 +150,4 @@ Write-Host "    → Play Consoleの「電話・タブレット」系トラック
 Write-Host "  ウォッチ用AAB（versionCode=$newWearVersionCode）: wear/build/outputs/bundle/release/wear-release.aab"
 Write-Host "    → Play Consoleの「Wear OS」専用トラックへアップロードする"
 Write-Host ""
-Write-Host "署名設定（local.properties）が未構成の場合、上記AABはunsignedのままです。"
-Write-Host "署名手順はREADME.md「リリースビルド・Google Play公開」を参照してください。"
+Write-Host "署名情報の登録手順はREADME.md「リリースビルド・Google Play公開」を参照してください。"

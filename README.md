@@ -165,15 +165,20 @@ python scripts/scan-secrets.py --include-unstaged
 
 ## リリースビルド・Google Play公開
 
-Google Play（限定公開含む）へ提出する署名付きビルドを作成するには、`local.properties`
-（`.gitignore`対象、コミットしないこと）へ以下のキーを追加してください。
+Google Play（限定公開含む）へ提出する署名付きビルドの署名情報は、リポジトリ外の
+`%USERPROFILE%\.secrets\android\sesami-wear.xml` に暗号化して保存します。初回に一度だけ登録します。
 
-```properties
-RELEASE_STORE_FILE=/absolute/path/to/release-keystore.jks
-RELEASE_STORE_PASSWORD=<keystoreのパスワード>
-RELEASE_KEY_ALIAS=<key aliasの名前>
-RELEASE_KEY_PASSWORD=<keyのパスワード>
+```powershell
+pwsh -NoProfile -File scripts/register-signing-secrets.ps1
 ```
+
+- `local.properties` に `RELEASE_STORE_FILE` / `RELEASE_STORE_PASSWORD` / `RELEASE_KEY_ALIAS` /
+  `RELEASE_KEY_PASSWORD` があれば取り込み、無ければ入力を求めます。上書きは `-Force` を付けます。
+- 暗号化はWindowsのDPAPIで、復号できるのは同じPCの同じユーザーだけです。同じユーザーで動くプログラムは
+  復号できます。PCの再セットアップに備え、原本はパスワードマネージャーにも保管します。
+- 署名付きビルドを確認したら、`local.properties` の上記4項目を削除します（登録スクリプトは削除しません）。
+- `scripts\release-build.bat` は、登録した値をGradleの実行中だけ環境変数
+  `ORG_GRADLE_PROJECT_RELEASE_*` で渡します。どちらにも署名情報が無いときは失敗します。
 
 Keystore自体は以下のコマンドで生成できます（秘密鍵の生成のため、自律ループ実行モードの対象外・
 人手作業です。本リポジトリで使用するKeystoreは作成済みです）。
@@ -184,11 +189,11 @@ keytool -genkeypair -v -keystore release-keystore.jks -alias <key aliasの名前
 ```
 
 生成したKeystoreファイルは、パスワードマネージャー等の安全な場所に保管し、**絶対にリポジトリへ
-コミットしないでください**。`local.properties`が存在しない、または上記キーが未設定の場合、
-`assembleDebug`等の通常のビルドには影響しません（リリースビルドの署名のみ未設定のままになります）。
+コミットしないでください**。署名情報が未登録でも、`assembleDebug`等の通常のビルドには影響しません。
 
 署名済みのAAB（Android App Bundle、Google Play提出用）は以下でビルドします。スマートフォン用と
-ウォッチ用で別々のAABが必要なため、2つのタスクを実行します。
+ウォッチ用で別々のAABが必要です。署名付きでビルドするには後述の`scripts\release-build.bat`を使います。
+次のタスクを直接実行した場合、署名情報が渡らないためAABは署名されません。
 
 ```bash
 ./gradlew :mobile:bundleRelease   # スマートフォン用
