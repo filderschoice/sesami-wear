@@ -5,6 +5,48 @@
 
 <!-- COPILOT_RECORDS:BEGIN -->
 ```yaml
+- date: 2026-12-27 21:00
+  summary: release-build.bat が cmd で誤読される不具合を直した
+  details:
+    変更内容: >-
+      改行が LF でコメントに日本語（UTF-8）があり、cmd がコメントの断片をコマンドとして実行していた。
+      コメントを英数字だけにし、改行を CRLF にした。処理内容は変えていない。
+      あわせて .gitignore へ .tmp/ を追加した。
+    変更ファイル:
+      - scripts/release-build.bat
+      - .gitignore
+    検証コマンド: >-
+      スタブの release-build.ps1 を置いた一時フォルダで release-build.bat を実行、
+      validate-records.py、markdownlint-cli2、scan-secrets.py --include-unstaged
+    検証結果: >-
+      成功 - 文字化けのメッセージは出ず、引数と終了コードが引き継がれた。
+      実際のリリースビルドは修正後に実行していない
+    関連ID:
+      - BL-322
+- date: 2026-12-27 12:00
+  summary: リリース署名情報をリポジトリ外の暗号化ファイルから渡せるようにした（BL-322）
+  details:
+    変更内容: >-
+      Claudeを用いたプロジェクト管理を前提に、平文の署名情報を作業フォルダから無くすための準備。
+      登録スクリプトを追加し、release-build.ps1 が DPAPI で暗号化した値を環境変数で Gradle へ渡すようにした。
+      build.gradle.kts は Gradle プロパティを優先し、local.properties も引き続き読む。
+      署名情報がどこにも無い場合、release-build.ps1 は失敗する。本物の署名情報の登録と削除は未実施。
+    変更ファイル:
+      - mobile/build.gradle.kts
+      - wear/build.gradle.kts
+      - scripts/release-build.ps1
+      - scripts/register-signing-secrets.ps1
+      - README.md
+      - docs/records/managed/DESIGN.md
+      - docs/records/managed/BACKLOG.md
+    検証コマンド: >-
+      ./gradlew ktlintCheck detekt lintDebug testDebugUnitTest test assembleDebug、ダミー鍵ストアで register-signing-secrets.ps1 と release-build.ps1 を通す試験、
+      markdownlint-cli2、validate-records.py、scan-secrets.py --include-unstaged
+    検証結果: >-
+      成功 - 全ゲートが通過。試験では両AABがダミー鍵で署名され、環境変数は残らず、署名情報が無い構成では停止した。
+      本物の署名情報での確認は未実施（BL-322）
+    関連ID:
+      - BL-322
 - date: 2026-12-17 12:00
   summary: Wearアプリへ公式のスプラッシュ画面を追加し、版を1.0.001へ上げた（Google Play審査の差し戻し対応、WO-V15、BL-320）
   details:

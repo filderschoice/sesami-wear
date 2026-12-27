@@ -16,7 +16,12 @@ val releaseKeystoreProperties =
             FileInputStream(propertiesFile).use { load(it) }
         }
     }
-val hasReleaseSigningConfig = releaseKeystoreProperties.containsKey("RELEASE_STORE_FILE")
+
+// Gradleプロパティ（scripts/release-build.ps1が環境変数経由で渡す）を優先し、
+// 移行が終わるまではlocal.propertiesの値も読む。
+fun signingValue(name: String): String? = findProperty(name) as String? ?: releaseKeystoreProperties.getProperty(name)
+
+val hasReleaseSigningConfig = signingValue("RELEASE_STORE_FILE") != null
 
 // wearは独立したapplicationモジュールで、mobileとは別のAABとしてビルドする（BL-090）。
 // Googleは単一App BundleへWear OSをdynamic featureとして同梱する構成を非サポートとしており、
@@ -43,10 +48,10 @@ android {
     signingConfigs {
         if (hasReleaseSigningConfig) {
             create("release") {
-                storeFile = rootProject.file(releaseKeystoreProperties.getProperty("RELEASE_STORE_FILE"))
-                storePassword = releaseKeystoreProperties.getProperty("RELEASE_STORE_PASSWORD")
-                keyAlias = releaseKeystoreProperties.getProperty("RELEASE_KEY_ALIAS")
-                keyPassword = releaseKeystoreProperties.getProperty("RELEASE_KEY_PASSWORD")
+                storeFile = rootProject.file(signingValue("RELEASE_STORE_FILE")!!)
+                storePassword = signingValue("RELEASE_STORE_PASSWORD")
+                keyAlias = signingValue("RELEASE_KEY_ALIAS")
+                keyPassword = signingValue("RELEASE_KEY_PASSWORD")
             }
         }
     }
