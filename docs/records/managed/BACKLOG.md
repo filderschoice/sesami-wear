@@ -5,17 +5,6 @@
 
 <!-- COPILOT_RECORDS:BEGIN -->
 ```yaml
-- id: BL-322
-  区分: 人手検証
-  タスク内容: >-
-    署名情報をリポジトリ外へ移す。scripts/register-signing-secrets.ps1 で登録し、release-build.bat で署名した
-    AABの証明書が移行前と同じことを確認してから、local.properties の RELEASE_* 4項目を削除する。
-    原本はパスワードマネージャーへ保管する。
-  優先度: P1
-  状態: 未着手
-  担当: ユーザー
-  完了条件: 署名付きAABの証明書が移行前と一致し、local.properties に署名情報が無い
-  依存: []
 - id: BL-317
   区分: 品質ゲート
   タスク内容: >-

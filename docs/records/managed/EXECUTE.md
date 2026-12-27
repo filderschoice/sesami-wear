@@ -5,6 +5,24 @@
 
 <!-- COPILOT_RECORDS:BEGIN -->
 ```yaml
+- date: 2026-12-27 21:00
+  summary: release-build.bat が cmd で誤読される不具合を直した
+  details:
+    変更内容: >-
+      改行が LF でコメントに日本語（UTF-8）があり、cmd がコメントの断片をコマンドとして実行していた。
+      コメントを英数字だけにし、改行を CRLF にした。処理内容は変えていない。
+      あわせて .gitignore へ .tmp/ を追加した。
+    変更ファイル:
+      - scripts/release-build.bat
+      - .gitignore
+    検証コマンド: >-
+      スタブの release-build.ps1 を置いた一時フォルダで release-build.bat を実行、
+      validate-records.py、markdownlint-cli2、scan-secrets.py --include-unstaged
+    検証結果: >-
+      成功 - 文字化けのメッセージは出ず、引数と終了コードが引き継がれた。
+      実際のリリースビルドは修正後に実行していない
+    関連ID:
+      - BL-322
 - date: 2026-12-27 12:00
   summary: リリース署名情報をリポジトリ外の暗号化ファイルから渡せるようにした（BL-322）
   details:
