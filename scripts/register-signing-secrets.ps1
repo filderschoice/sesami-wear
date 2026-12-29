@@ -30,7 +30,8 @@ if (Test-Path -LiteralPath $PropertiesFile) {
         if ($line -match "^\s*(RELEASE_[A-Z_]+)\s*=\s*(.*)$") {
             $name = $Matches[1]
             $raw = $Matches[2]
-            if ($raw -match "\\[utnrf]") {
+            # \\（円記号そのもの）の組を除いてから調べる。\U と \u などは別物のため大文字小文字を区別する。
+            if (($raw -replace "\\\\", "") -cmatch "\\[utnrf]") {
                 throw "${name}に未対応のエスケープがあります。local.propertiesを退避して手入力してください。"
             }
             # Java Propertiesのエスケープ（\: \= \\ など）を戻す。
