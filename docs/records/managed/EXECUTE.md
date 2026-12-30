@@ -5,6 +5,22 @@
 
 <!-- COPILOT_RECORDS:BEGIN -->
 ```yaml
+- date: 2026-12-30 12:00
+  summary: 署名情報の登録スクリプトが正しいエスケープの値を拒否する不具合を直した
+  details:
+    変更内容: >-
+      local.properties の値で円記号を2つ重ねた書き方（パスの区切りなど）を、未対応のエスケープと誤判定して
+      登録を止めていた。円記号の組を除いてから、大文字と小文字を区別して判定するようにした。
+      誤った値が保存される不具合ではないため、登録済みの情報はそのまま使える。
+    変更ファイル:
+      - scripts/register-signing-secrets.ps1
+    検証コマンド: >-
+      ダミーの properties を使う一時スクリプト（通る例4件、拒否される例6件）、validate-records.py、
+      markdownlint-cli2、scan-secrets.py --include-unstaged
+    検証結果: >-
+      成功 - 10件すべて期待どおりで、通る例は復号した値も一致した
+    関連ID:
+      - BL-322
 - date: 2026-12-27 21:00
   summary: release-build.bat が cmd で誤読される不具合を直した
   details:
